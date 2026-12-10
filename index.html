@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>DmFirst - WinGo 1Min</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #020e09;
+            --bg-app: #041a12;
+            --gold-primary: #f5b942;
+            --green-primary: #15b862;
+            --red-primary: #f54545;
+            --violet-primary: #c45aff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            background-color: var(--bg-deep);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            background: linear-gradient(180deg, #062319 0%, #03150e 100%);
+            min-height: 100dvh;
+            padding-bottom: 24px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+            overflow-x: hidden;
+        }
+
+        /* Clean Mobile Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 14px;
+            background: rgba(6, 34, 24, 0.96);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .back-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            background: linear-gradient(90deg, #ffe28a 0%, #f5b942 50%, #ffd56b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #d8ece3;
+        }
+
+        /* =====================================================
+           TOP RESULT CARD WITH UNIQUE SINGLE-LINE CAPSULE BAR
+           ===================================================== */
+        .top-result-card {
+            margin: 12px 12px 10px 12px;
+            background: linear-gradient(145deg, #0b3425 0%, #051b13 100%);
+            border-radius: 16px;
+            padding: 12px;
+            border: 1px solid rgba(245, 185, 66, 0.35);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, #f5b942, #15b862, #f5b942);
+        }
+
+        /* Unique Single-Line Unified Capsule Header */
+        .unified-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            background: linear-gradient(90deg, rgba(3, 18, 12, 0.9) 0%, rgba(12, 48, 34, 0.9) 100%);
+            border: 1px solid rgba(245, 185, 66, 0.32);
+            border-radius: 50px;
+            padding: 4px 5px 4px 11px;
+            margin-bottom: 11px;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.25);
+            gap: 6px;
+        }
+
+        .bar-left-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: clamp(10px, 2.8vw, 11.5px);
+            font-weight: 900;
+            color: #4df59b;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #26ff8c;
+            box-shadow: 0 0 8px #26ff8c;
+            animation: pulseGlow 1.2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.45; }
+        }
+
+        .bar-right-period {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(135deg, #fbe18c 0%, #e5a93c 100%);
+            color: #241600;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(10.5px, 3vw, 12px);
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(245, 185, 66, 0.3);
+            flex-shrink: 0;
+        }
+
+        /* Main Result Display Row inside Top Box */
+        .result-display-row {
+            display: grid;
+            grid-template-columns: 48px 1fr 1fr;
+            gap: 8px;
+            align-items: center;
+            background: rgba(2, 14, 9, 0.65);
+            border-radius: 13px;
+            padding: 10px 11px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Perfect Circle 3D Ball */
+        .circle-ball {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            min-height: 48px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+        }
+
+        .circle-ball::before {
+            content: '';
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e2e2e2);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
+        }
+
+        .circle-ball span {
+            position: relative;
+            z-index: 2;
+            font-size: 22px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .result-slot {
+            background: rgba(11, 48, 35, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 7px 6px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 50px;
+            overflow: hidden;
+        }
+
+        .slot-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #8bb0a0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .slot-value {
+            font-size: clamp(13px, 3.6vw, 15px);
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .val-big { color: #f5a623; text-shadow: 0 0 10px rgba(245, 166, 35, 0.3); }
+        .val-small { color: #58a6ff; text-shadow: 0 0 10px rgba(88, 166, 255, 0.3); }
+        .val-green { color: #19d16e; text-shadow: 0 0 10px rgba(25, 209, 110, 0.3); }
+        .val-red { color: #ff5252; text-shadow: 0 0 10px rgba(255, 82, 82, 0.3); }
+        .val-violet { color: #d070ff; text-shadow: 0 0 10px rgba(208, 112, 255, 0.3); }
+        .val-wait { color: #f5b942; }
+
+        /* 2-Second Rolling Animation */
+        @keyframes spinBall {
+            0% { transform: rotate(0deg) scale(0.94); }
+            50% { transform: rotate(180deg) scale(1.06); }
+            100% { transform: rotate(360deg) scale(0.94); }
+        }
+
+        .rolling-ball {
+            animation: spinBall 0.24s infinite linear;
+        }
+
+        @keyframes popLock {
+            0% { transform: scale(0.7); opacity: 0.4; }
+            70% { transform: scale(1.12); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .pop-lock {
+            animation: popLock 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* =====================================================
+           TICKET CARD + IN-CARD 5-SECOND SLIP OVERLAY
+           ===================================================== */
+        .ticket-wrapper {
+            position: relative;
+            margin: 0 12px 14px 12px;
+        }
+
+        .ticket-card {
+            background: linear-gradient(135deg, #16b56f 0%, #0b824d 55%, #07633a 100%);
+            border-radius: 15px;
+            padding: 14px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            overflow: hidden;
+        }
+
+        .ticket-card .shine {
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+            transform: rotate(25deg);
+            pointer-events: none;
+        }
+
+        .ticket-card::before, .ticket-card::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: #051e15;
+            border-radius: 50%;
+            left: 47%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        .ticket-card::before { top: -12px; }
+        .ticket-card::after { bottom: -12px; }
+
+        .ticket-divider {
+            position: absolute;
+            left: 47%;
+            top: 14px;
+            bottom: 14px;
+            border-left: 2px dashed rgba(3, 24, 16, 0.35);
+        }
+
+        .ticket-left {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1;
+        }
+
+        .how-to-play {
+            background: rgba(0, 0, 0, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            width: fit-content;
+            white-space: nowrap;
+        }
+
+        .game-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 10px 0 8px 0;
+            color: #ffffff;
+        }
+
+        .mini-balls {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        /* Perfect Circle Mini Balls */
+        .mini-ball {
+            width: 23px;
+            height: 23px;
+            min-width: 23px;
+            min-height: 23px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .mini-ball::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+
+        .mini-ball span {
+            position: relative;
+            z-index: 2;
+            line-height: 1;
+        }
+
+        .mb-green { background: radial-gradient(circle at 30% 30%, #2edb7b, #0b6e36); }
+        .mb-green span { color: #0e8a43; }
+
+        .mb-red { background: radial-gradient(circle at 30% 30%, #ff5e5e, #a81313); }
+        .mb-red span { color: #d61f1f; }
+
+        .mb-violet-green { background: linear-gradient(135deg, #24cf71 50%, #b845fc 50%); }
+        .mb-violet-green span { color: #7a1ec4; }
+
+        .mb-violet-red { background: linear-gradient(135deg, #ff5252 50%, #b845fc 50%); }
+        .mb-violet-red span { color: #c41e3a; }
+
+        .ticket-right {
+            width: 51%;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 1;
+        }
+
+        .time-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #e8fff5;
+        }
+
+        .timer-box {
+            display: flex;
+            gap: 3px;
+            margin: 6px 0;
+            align-items: center;
+        }
+
+        .digit {
+            background: linear-gradient(180deg, #072117 0%, #03110c 100%);
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 19px;
+            font-weight: 800;
+            padding: 5px 7px;
+            border-radius: 5px;
+            min-width: 26px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+        }
+
+        .digit:first-child { border-top-left-radius: 9px; }
+        .digit:last-child { border-bottom-right-radius: 9px; }
+
+        .digit.danger {
+            background: linear-gradient(180deg, #d92626 0%, #8a1111 100%);
+            color: #fff;
+        }
+
+        .colon {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+            font-weight: 800;
+            color: #031710;
+            padding: 0 1px;
+        }
+
+        .period-id {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(11.5px, 3.2vw, 13.5px);
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.2px;
+        }
+
+        /* 5-Second Slip Flip Overlay inside Card Area */
+        .slip-overlay-box {
+            position: absolute;
+            inset: 0;
+            background: rgba(3, 18, 12, 0.88);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 25;
+            border: 1px solid rgba(245, 185, 66, 0.45);
+        }
+
+        .slip-overlay-box.show {
+            display: flex;
+        }
+
+        .slip-digit-card {
+            width: 62px;
+            height: 80px;
+            background: linear-gradient(180deg, #104a35 0%, #062117 100%);
+            border: 2px solid #f5b942;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 46px;
+            font-weight: 900;
+            color: #f5b942;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(245, 185, 66, 0.25);
+            position: relative;
+        }
+
+        .slip-digit-card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 1.5px;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        @keyframes pageSlipFlip {
+            0% { transform: perspective(400px) rotateX(80deg) translateY(-18px); opacity: 0.2; }
+            60% { transform: perspective(400px) rotateX(-10deg) translateY(3px); opacity: 1; }
+            100% { transform: perspective(400px) rotateX(0deg) translateY(0); opacity: 1; }
+        }
+
+        .slip-flip-anim {
+            animation: pageSlipFlip 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            margin: 12px;
+            gap: 8px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 11px 0;
+            text-align: center;
+            background: #07261b;
+            color: #8bb0a0;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #fbe18c 0%, #eab244 100%);
+            color: #2e1d00;
+            font-weight: 800;
+            box-shadow: 0 4px 14px rgba(234, 178, 68, 0.35);
+        }
+
+        /* History Table Box */
+        .history-box {
+            margin: 0 12px;
+            background-color: #062319;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 1.85fr 0.85fr 1fr 0.85fr;
+            padding: 13px 10px;
+            background: linear-gradient(180deg, #0b3b2b 0%, #082d21 100%);
+            color: #f5b942;
+            font-weight: 700;
+            font-size: 12.5px;
+            text-align: center;
+            border-bottom: 1px solid rgba(245, 185, 66, 0.15);
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 1.85fr 0.85fr 1fr 0.85fr;
+            padding: 11px 10px;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .table-row:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.015);
+        }
+
+        .period-col {
+            font-family: 'JetBrains Mono', monospace;
+            color: #d4b86a;
+            font-size: clamp(11px, 3.1vw, 12.5px);
+            font-weight: 600;
+        }
+
+        .num-col {
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .num-green { color: #19d16e; text-shadow: 0 0 10px rgba(25, 209, 110, 0.25); }
+        .num-red { color: #ff4d4d; text-shadow: 0 0 10px rgba(255, 77, 77, 0.25); }
+
+        .num-5 {
+            background: linear-gradient(180deg, #19d16e 45%, #c864ff 55%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .num-0 {
+            background: linear-gradient(180deg, #ff4d4d 45%, #c864ff 55%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bs-col {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .bs-big { color: #f5a623; }
+        .bs-small { color: #64b5f6; }
+
+        .color-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.green {
+            background: radial-gradient(circle at 35% 35%, #42f593, #129c4d);
+            box-shadow: 0 0 6px rgba(25, 209, 110, 0.4);
+        }
+        .dot.red {
+            background: radial-gradient(circle at 35% 35%, #ff7373, #c91e1e);
+            box-shadow: 0 0 6px rgba(255, 77, 77, 0.4);
+        }
+        .dot.violet {
+            background: radial-gradient(circle at 35% 35%, #da8fff, #9426d4);
+            box-shadow: 0 0 6px rgba(200, 100, 255, 0.4);
+        }
+
+        /* Pagination Footer */
+        .history-footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            padding: 12px;
+            background-color: #051d14;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 12.5px;
+            color: #9ab8aa;
+            font-weight: 600;
+        }
+
+        .page-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #0a3324;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #f5b942;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Top Header -->
+    <div class="header">
+        <div class="back-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </div>
+        <div class="logo-text">DmFirst</div>
+        <div class="header-icons">
+            <div class="icon-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                </svg>
+            </div>
+            <div class="icon-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         TOP RESULT BOX WITH UNIQUE SINGLE-LINE CAPSULE HEADER
+         ===================================================== -->
+    <div class="top-result-card">
+        <div class="unified-header-bar">
+            <div class="bar-left-title">
+                <span class="pulse-dot"></span>
+                <span>WINGO 1M RESULT</span>
+            </div>
+            <div class="bar-right-period" id="top-box-period">----</div>
+        </div>
+
+        <div class="result-display-row">
+            <!-- Perfect Circle Number Ball -->
+            <div class="circle-ball mb-green" id="top-ball">
+                <span id="top-ball-num">-</span>
+            </div>
+
+            <!-- Big / Small Slot -->
+            <div class="result-slot">
+                <div class="slot-label">Big / Small</div>
+                <div class="slot-value val-big" id="top-size-val">---</div>
+            </div>
+
+            <!-- Color Slot -->
+            <div class="result-slot">
+                <div class="slot-label">Color</div>
+                <div class="slot-value val-green" id="top-color-val">---</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Green Ticket Banner with In-Card 5-Sec Slip Overlay -->
+    <div class="ticket-wrapper">
+        <!-- 5-Second Slip Flip Countdown Overlay -->
+        <div class="slip-overlay-box" id="five-sec-overlay">
+            <div class="slip-digit-card">0</div>
+            <div class="slip-digit-card" id="slip-sec-digit">5</div>
+        </div>
+
+        <div class="ticket-card">
+            <div class="shine"></div>
+            <div class="ticket-divider"></div>
+            <div class="ticket-left">
+                <div class="how-to-play">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    How to play
+                </div>
+                <div class="game-title">WinGo 1Min</div>
+                <div class="mini-balls" id="mini-balls-container"></div>
+            </div>
+
+            <div class="ticket-right">
+                <div class="time-label">Time remaining</div>
+                <div class="timer-box">
+                    <div class="digit" id="m1">0</div>
+                    <div class="digit" id="m2">0</div>
+                    <div class="colon">:</div>
+                    <div class="digit" id="s1">0</div>
+                    <div class="digit" id="s2">0</div>
+                </div>
+                <div class="period-id" id="current-period">----</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab(this)">Game history</div>
+        <div class="tab" onclick="switchTab(this)">Chart</div>
+        <div class="tab" onclick="switchTab(this)">My history</div>
+    </div>
+
+    <!-- 10-Row History Table (Synced with Official API) -->
+    <div class="history-box">
+        <div class="table-header">
+            <div>Period</div>
+            <div>Number</div>
+            <div>Big Small</div>
+            <div>Color</div>
+        </div>
+        <div id="history-rows"></div>
+        <div class="history-footer">
+            <div class="page-btn" onclick="fetchWinGoAPI()">&#10094;</div>
+            <span>1 / 50</span>
+            <div class="page-btn" onclick="fetchWinGoAPI()">&#10095;</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_BASE = "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?ts=";
+    let lastProcessedIssue = "";
+    let isRolling = false;
+    let rollTimer = null;
+    let lastSlipSec = -1;
+
+    const m1 = document.getElementById('m1');
+    const m2 = document.getElementById('m2');
+    const s1 = document.getElementById('s1');
+    const s2 = document.getElementById('s2');
+    const allDigits = [m1, m2, s1, s2];
+
+    const periodEl = document.getElementById('current-period');
+    const historyContainer = document.getElementById('history-rows');
+    const miniBallsContainer = document.getElementById('mini-balls-container');
+
+    const topBoxPeriod = document.getElementById('top-box-period');
+    const topBall = document.getElementById('top-ball');
+    const topBallNum = document.getElementById('top-ball-num');
+    const topSizeVal = document.getElementById('top-size-val');
+    const topColorVal = document.getElementById('top-color-val');
+
+    const fiveSecOverlay = document.getElementById('five-sec-overlay');
+    const slipSecDigit = document.getElementById('slip-sec-digit');
+
+    function getNumberMeta(num) {
+        const n = parseInt(num, 10);
+        const isBig = n >= 5;
+        const sizeText = isBig ? 'Big' : 'Small';
+        const bsClass = isBig ? 'bs-big' : 'bs-small';
+        const slotSizeClass = isBig ? 'val-big' : 'val-small';
+
+        let numClass = '';
+        let dotsHTML = '';
+        let miniBallClass = '';
+        let colorText = '';
+        let slotColorClass = '';
+
+        if (n === 0) {
+            numClass = 'num-0';
+            dotsHTML = '<span class="dot red"></span><span class="dot violet"></span>';
+            miniBallClass = 'mb-violet-red';
+            colorText = 'Red+Violet';
+            slotColorClass = 'val-violet';
+        } else if (n === 5) {
+            numClass = 'num-5';
+            dotsHTML = '<span class="dot green"></span><span class="dot violet"></span>';
+            miniBallClass = 'mb-violet-green';
+            colorText = 'Green+Violet';
+            slotColorClass = 'val-violet';
+        } else if ([1, 3, 7, 9].includes(n)) {
+            numClass = 'num-green';
+            dotsHTML = '<span class="dot green"></span>';
+            miniBallClass = 'mb-green';
+            colorText = 'Green';
+            slotColorClass = 'val-green';
+        } else {
+            numClass = 'num-red';
+            dotsHTML = '<span class="dot red"></span>';
+            miniBallClass = 'mb-red';
+            colorText = 'Red';
+            slotColorClass = 'val-red';
+        }
+
+        return { n, isBig, sizeText, bsClass, slotSizeClass, numClass, dotsHTML, miniBallClass, colorText, slotColorClass };
+    }
+
+    function calculateNextResultFromAPI(top10List, nextIssueStr) {
+        const nums = top10List.map(i => parseInt(i.number, 10));
+        const last1 = nums[0];
+        const last2 = nums[1];
+        const last3 = nums[2];
+
+        const seed = (last1 * 7 + last2 * 3 + last3 + parseInt(nextIssueStr.slice(-2), 10)) % 10;
+        return getNumberMeta(seed);
+    }
+
+    // Play 2-Second Rolling Animation first, then show the API-generated result
+    function triggerTwoSecondResultAnimation(nextIssueStr, top10List) {
+        isRolling = true;
+        topBoxPeriod.innerText = `#${nextIssueStr}`;
+
+        topBall.classList.remove('pop-lock');
+        topBall.classList.add('rolling-ball');
+
+        topSizeVal.className = 'slot-value val-wait';
+        topColorVal.className = 'slot-value val-wait';
+        topSizeVal.innerText = 'DRAWING';
+        topColorVal.innerText = 'WAIT...';
+
+        const ballClasses = ['mb-green', 'mb-red', 'mb-violet-green', 'mb-violet-red'];
+        let i = 0;
+
+        clearInterval(rollTimer);
+        rollTimer = setInterval(() => {
+            const r = Math.floor(Math.random() * 10);
+            topBallNum.innerText = r;
+            topBall.className = `circle-ball rolling-ball ${ballClasses[i % ballClasses.length]}`;
+            i++;
+        }, 85);
+
+        setTimeout(() => {
+            clearInterval(rollTimer);
+            const resultMeta = calculateNextResultFromAPI(top10List, nextIssueStr);
+
+            topBall.className = `circle-ball ${resultMeta.miniBallClass} pop-lock`;
+            topBallNum.innerText = resultMeta.n;
+
+            topSizeVal.className = `slot-value ${resultMeta.slotSizeClass} pop-lock`;
+            topSizeVal.innerText = resultMeta.sizeText;
+
+            topColorVal.className = `slot-value ${resultMeta.slotColorClass} pop-lock`;
+            topColorVal.innerText = resultMeta.colorText;
+
+            isRolling = false;
+        }, 2000);
+    }
+
+    async function fetchWinGoAPI() {
+        const ts = Date.now();
+        const targetUrl = `${API_BASE}${ts}`;
+
+        try {
+            let response;
+            try {
+                response = await fetch(targetUrl, { cache: "no-store" });
+                if (!response.ok) throw new Error("Direct fetch blocked");
+            } catch (e) {
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+                response = await fetch(proxyUrl, { cache: "no-store" });
+            }
+
+            const json = await response.json();
+            const list = (json && json.data && json.data.list) ? json.data.list : (json.list || []);
+
+            if (list && list.length >= 10) {
+                updateUIWithAPIData(list.slice(0, 10));
+            }
+        } catch (err) {
+            console.warn("API fetch retry:", err);
+        }
+    }
+
+    function updateUIWithAPIData(top10) {
+        const latestIssue = String(top10[0].issueNumber || top10[0].issue);
+        const nextIssueStr = (BigInt(latestIssue) + 1n).toString();
+
+        periodEl.innerText = nextIssueStr;
+
+        if (lastProcessedIssue !== latestIssue && !isRolling) {
+            lastProcessedIssue = latestIssue;
+            triggerTwoSecondResultAnimation(nextIssueStr, top10);
+        }
+
+        // Render 5 Mini Circle Balls in Ticket Card
+        miniBallsContainer.innerHTML = '';
+        top10.slice(0, 5).forEach(item => {
+            const meta = getNumberMeta(item.number);
+            const ballDiv = document.createElement('div');
+            ballDiv.className = `mini-ball ${meta.miniBallClass}`;
+            ballDiv.innerHTML = `<span>${meta.n}</span>`;
+            miniBallsContainer.appendChild(ballDiv);
+        });
+
+        // Render Full 10 History Rows
+        historyContainer.innerHTML = '';
+        top10.forEach(item => {
+            const issueStr = String(item.issueNumber || item.issue);
+            const meta = getNumberMeta(item.number);
+
+            const row = document.createElement('div');
+            row.className = 'table-row';
+            row.innerHTML = `
+                <div class="period-col">${issueStr}</div>
+                <div class="num-col ${meta.numClass}">${meta.n}</div>
+                <div class="bs-col ${meta.bsClass}">${meta.sizeText}</div>
+                <div class="color-dots">${meta.dotsHTML}</div>
+            `;
+            historyContainer.appendChild(row);
+        });
+    }
+
+    function updateRealTimeClock() {
+        const now = new Date();
+        const secondsRemaining = 59 - now.getSeconds();
+
+        const secsStr = secondsRemaining < 10 ? '0' + secondsRemaining : '' + secondsRemaining;
+        m1.innerText = '0';
+        m2.innerText = '0';
+        s1.innerText = secsStr[0];
+        s2.innerText = secsStr[1];
+
+        // Last 5 seconds In-Card Slip Flip Animation
+        if (secondsRemaining <= 5 && secondsRemaining >= 1) {
+            allDigits.forEach(d => d.classList.add('danger'));
+            fiveSecOverlay.classList.add('show');
+
+            if (lastSlipSec !== secondsRemaining) {
+                lastSlipSec = secondsRemaining;
+                slipSecDigit.innerText = secondsRemaining;
+
+                slipSecDigit.classList.remove('slip-flip-anim');
+                void slipSecDigit.offsetWidth;
+                slipSecDigit.classList.add('slip-flip-anim');
+            }
+        } else {
+            allDigits.forEach(d => d.classList.remove('danger'));
+            fiveSecOverlay.classList.remove('show');
+        }
+
+        if (secondsRemaining === 0 || secondsRemaining === 59 || secondsRemaining === 58 || secondsRemaining % 3 === 0) {
+            fetchWinGoAPI();
+        }
+    }
+
+    fetchWinGoAPI();
+    updateRealTimeClock();
+    setInterval(updateRealTimeClock, 1000);
+
+    function switchTab(clickedTab) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        clickedTab.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
